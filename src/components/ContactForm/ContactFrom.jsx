@@ -1,12 +1,21 @@
 import { useState } from "react";
 import styles from "./ContactForm.module.css";
+import { useDispatch } from "react-redux";
+import { addContacts } from "../../redux/contactSlice";
 
 function ContactForm() {
   const [name, setName] = useState("");
   const [number, setNumber] = useState("");
+  const dispatch = useDispatch()
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    const newContact = {
+      name: name.trim(),
+      number: number.trim(),
+    }
+    dispatch(addContacts(newContact))
 
     setName("");
     setNumber("");

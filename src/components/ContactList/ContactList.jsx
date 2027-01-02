@@ -1,14 +1,11 @@
 import ContactItem from "../ContactItem/ContactItem";
 import styles from "./ContactList.module.css";
+import { useSelector } from "react-redux";
 
 function ContactList() {
-  const contacts = [
-    { id: 1, name: "Nikita", number: "965123456" },
-    { id: 2, name: "Alex", number: "123456789" },
-    { id: 3, name: "Max", number: "456789123" },
-    { id: 4, name: "Daniel", number: "789123456" },
-    { id: 5, name: "Artem", number: "321654987" }
-  ];
+  const contacts = useSelector(state=>state.contacts.items)
+  console.log(contacts);
+  
 
   return (
     <ul className={styles.list}>
